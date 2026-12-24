@@ -1,0 +1,59 @@
+=== 0a. Cleaning project build artifacts and rebuilding CongruentCylinders Solution with --wfail ===
+✔ [6528/6563] Built CongruentCylinders.CholeskyNat (2.6s)
+✔ [6530/6563] Built CongruentCylinders.HermiteFourier (3.7s)
+✔ [6532/6563] Built CongruentCylinders.Poly4SNat (1.4s)
+✔ [6534/6563] Built CongruentCylinders.Defs (5.1s)
+✔ [6536/6563] Built CongruentCylinders.KernelFourier (3.2s)
+✔ [6538/6563] Built CongruentCylinders.CongruentCohnElkies (1.4s)
+✔ [6540/6563] Built CongruentCylinders.Geometry (11s)
+✔ [6542/6563] Built CongruentCylinders.PackingBound (2.6s)
+✔ [6544/6563] Built CongruentCylinders.CertVerify (3.3s)
+✔ [6546/6563] Built CongruentCylinders.CertH3_4 (14s)
+✔ [6548/6563] Built CongruentCylinders.CertH1 (14s)
+✔ [6550/6563] Built CongruentCylinders.CertH9_10 (14s)
+✔ [6552/6563] Built CongruentCylinders.CertH11_10 (14s)
+✔ [6554/6563] Built CongruentCylinders.CertH5_4 (14s)
+✔ [6556/6563] Built CongruentCylinders.Main (1.2s)
+✔ [6558/6563] Built Solution (1.2s)
+✔ [6561/6563] Built CongruentCylinders (1.2s)
+Build completed successfully (6563 jobs).
+=== 0b. Compiling isolated Init-only QratRef.lean and Solution Lean rfl linkage proofs ===
+LEAN_QRATREF_INIT_ONLY=PASS (isolated Init-only reference numerals compiled)
+LEAN_SOLUTION_QRAT_RFL_LINKAGE=PASS (5/5 coeffs + height + R2 exact rfl proofs against Init-only QratRef compiled)
+=== 0c. Recording pre-replay project artifact SHA-256 digests (.olean / .olean.private / .olean.server) ===
+=== 1. Isolated Challenge.lean compile (Mathlib-only LEAN_PATH, excluding project .oleans) ===
+/private<TMP_OUT>/CanonicalChallenge67aa79e141bb3d00/Challenge.lean:400:8: warning: declaration uses `sorry`
+/private<TMP_OUT>/CanonicalChallenge67aa79e141bb3d00/Challenge.lean:405:8: warning: declaration uses `sorry`
+/private<TMP_OUT>/CanonicalChallenge67aa79e141bb3d00/Challenge.lean:410:8: warning: declaration uses `sorry`
+/private<TMP_OUT>/CanonicalChallenge67aa79e141bb3d00/Challenge.lean:415:8: warning: declaration uses `sorry`
+/private<TMP_OUT>/CanonicalChallenge67aa79e141bb3d00/Challenge.lean:420:8: warning: declaration uses `sorry`
+LEAN_CHALLENGE_QRAT_RFL_LINKAGE=PASS (5/5 isolated Challenge coeffs exact rfl proofs against Init-only QratRef compiled)
+=== 2. Validating 38-name leanexport_targets.txt and exporting challenge.ndjson / solution.ndjson ===
+Challenge.lean: 67aa79e141bb3d00821d40c159b696831295b035387183a38264aec4e60266c1
+challenge.ndjson: 50013b320fb891e390d71c07b455fe70b18431a86a09de9964efaed0fede6f39 (156445068 bytes)
+solution.ndjson: 33d8d22caccb5ea263d45d39ce1850ac240d0bb2a98d6da1f498ed177c37154d (389071015 bytes)
+EXPORTS_SHA256_MATCH=PASS (Challenge.lean, challenge.ndjson, solution.ndjson verified against receipts/exports.sha256)
+=== 3. Running lake comparator (non-sandboxed on macOS, Lean default kernel) ===
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+=== 4. Running independent Rust kernel nanoda_bin ===
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 55996 declarations with no errors
+=== 5. Running independent Rust kernel con-ron --verified --jobs=2 ===
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 53899 declarations (--verified)
+=== 6. Verifying full project artifact invariance (.olean / .olean.private / .olean.server) ===
+EXTERNAL_KERNELS_REPLAY=PASS
+
+=== audit_lean_gates.py ===
+STATIC_AND_AXIOM_LEAN_GATES=PASS (17 files checked, 0 sorry/admit/native_decide/Float/custom-axioms/skipKernelTC, Challenge==Defs==Main verbatim, standard axioms only)
+=== test_lean_tamper.py ===
+Build completed successfully (6545 jobs).
+LEAN_TAMPER_TESTS=PASS (2/2 positive controls accepted, 12/12 negative controls rejected by kernel decide +kernel)

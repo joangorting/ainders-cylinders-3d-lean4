@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Rigorous SE(3) Harmonic-SDP Packing Density Upper Bounds for Freely Rotating Finite Flat-Ended 3D Circular Cylinders"
+message: "If you use this software or formalization, please cite it as below."
+type: software
+license: MIT
+authors:
+  - family-names: Houlberg
+    given-names: Anders
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+abstract: "Formal Lean 4 and dual-backend contact-shell certification of SE(3) harmonic-SDP packing density upper bounds for freely rotating finite flat-ended 3D circular cylinders. Developed with assistance from the Ainders Math Lab AI research workflow under human supervision."
+date-released: "2026-12-24"

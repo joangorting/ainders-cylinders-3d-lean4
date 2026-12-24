@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CongruentCylinders.upper_bound_h3_4",
+    "CongruentCylinders.upper_bound_h9_10",
+    "CongruentCylinders.upper_bound_h1",
+    "CongruentCylinders.upper_bound_h11_10",
+    "CongruentCylinders.upper_bound_h5_4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {}
+}

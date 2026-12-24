@@ -1,0 +1,28 @@
+name = "congruent_cylinders_3d_packing"
+version = "0.1.0"
+description = "Lean 4 formalization proving certified packing density upper bounds for freely rotating (congruent) finite flat-ended 3D circular cylinders"
+license = "MIT"
+keywords = ["math", "packing", "cylinder", "cohn-elkies", "geometry", "fourier-sdp"]
+defaultTargets = ["CongruentCylinders", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CongruentCylinders"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

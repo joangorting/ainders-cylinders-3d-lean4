@@ -1,0 +1,7 @@
+# SHA-256 digests recorded during Lean 4 external-kernel replay (lean_repo/verify_external_kernels.sh).
+# Note: challenge.ndjson (~149.2 MiB) and solution.ndjson (~371.0 MiB), ~520 MiB total uncompressed,
+# are omitted from this compact (<10 MiB) release archive; regenerate deterministically with
+# `bash lean_repo/verify_external_kernels.sh` using the 38-name list in lean_repo/leanexport_targets.txt.
+67aa79e141bb3d00821d40c159b696831295b035387183a38264aec4e60266c1  lean_repo/Challenge.lean
+50013b320fb891e390d71c07b455fe70b18431a86a09de9964efaed0fede6f39  challenge.ndjson
+33d8d22caccb5ea263d45d39ce1850ac240d0bb2a98d6da1f498ed177c37154d  solution.ndjson

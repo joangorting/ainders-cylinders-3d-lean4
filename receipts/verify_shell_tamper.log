@@ -1,0 +1,20 @@
+=== POSITIVE CONTROLS (h=1) ===
+  [PASS] IEEE_FE_UPWARD: rc=0 | VERIFIED_IEEE_FE_UPWARD: h=1 R2=2 R0=1.4375 TMAX=107/256 | leaves=1454196 splits=1454195 (Far=1621 N
+  [PASS] PURE_INT128: rc=0 | VERIFIED_PURE_INT128_ZERO_FLOAT: h=1 R2=2 R0=23/16 TMAX=107/256 | leaves=1454196 splits=1454195 (Far
+
+=== ADVERSARIAL TAMPER CONTROLS (44 forgeries x 2 verifiers = 88 tests) ===
+  Tamper summary: 88/88 forgeries REJECTED across both C++ verifiers!
+
+=== BASELINE INPUT SHA-256 DIGESTS ===
+  qrat_h1_sha256: e35d517479ae3266244eab19f59089577ab1c3f3a9eaa024a43b5166dc2e52c9
+  raw_btree_h1_sha256: a0373bca8fe324ffd89388336b6cdfe6121b8e014a50c1bc2935ab73a749102e
+  cert_h1_json_sha256: 3dc08f11f95eb350e9a39b92e855371e41201f36e784547b2c3e53d78bb635c2
+  auditor_py_sha256: 3724d96cd3758e85a6acc708a9af846a4189b92fe2946f0453d7129ce810879e
+  Challenge.lean_sha256: 67aa79e141bb3d00821d40c159b696831295b035387183a38264aec4e60266c1
+  Defs.lean_sha256: 205e92d53224b9d96d50ea6b670fde2f38e5627d7a8ae88071565f07a0b17a18
+    [OK]   emit_duplicate_json_key: REJECTED (rc=1, matched='duplicate JSON key')
+    [OK]   emit_stuck_shell_stats: REJECTED (rc=1, matched='shell_stats.stuck must be 0')
+    [OK]   suite_swapped_cert_slot: REJECTED (rc=1, matched='certificate tag')
+  Auditor/emitter tamper summary: 24/24 single-defect forgeries REJECTED with expected diagnostics!
+
+SHELL_TAMPER_SUITE=PASS (2/2 positive accepted, 88/88 shell + 24/24 auditor negative rejected)

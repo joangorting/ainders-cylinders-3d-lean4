@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Rigorous SE(3) Harmonic-SDP Packing Density Upper Bounds for Freely Rotating Finite Flat-Ended 3D Circular Cylinders},
+  pdfauthor={Anders Houlberg}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\RP}{\mathbb{R}P^2}
+\newcommand{\SE}{\mathrm{SE}(3)}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\code}[1]{{\normalfont\footnotesize\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+
+\title{\textbf{Rigorous $\SE$ Harmonic--SDP Packing Density Upper Bounds for Freely Rotating Finite Flat-Ended 3D Circular Cylinders}}
+\author{Anders Houlberg\\
+\small Ainders Math Lab, Copenhagen, Denmark \quad (ORCID: \href{https://orcid.org/0009-0001-5943-3957}{0009-0001-5943-3957})}
+\date{December 2026}
+
+\emergencystretch=3em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the first explicit rigorous numerical upper bounds known to us strictly below~$1$ on the three-dimensional \emph{congruent} (freely rotating under $\SE = \SO \ltimes \R^3$) packing density $\delta_{\mathrm{cong}}(C_h)$ of finite flat-ended circular cylinders $C_h = D^2(1/2) \times [-h/2, h/2]$ of diameter~$1$ and finite aspect ratio $h = L/D$ across the moderate aspect-ratio regime $h \in \{3/4, 9/10, 1, 11/10, 5/4\}$. Whereas \emph{translative} (parallel-axis) cylinder packings trivially satisfy $\delta_T(C_h) = \pi/\sqrt{12} \approx 0.906900$ via stacked hexagonal disk layers and Bezdek--Kuperberg~(1990) proved $\delta_{\mathrm{cong}}(C_\infty) = \pi/\sqrt{12}$ for infinite cylinders, Wilker's conjecture that $\delta_{\mathrm{cong}}(C_h) = \pi/\sqrt{12}$ remains open for every finite $h > 0$, and the four classical rigorous upper-bound families considered here---inscribed $k$-ball Kepler bounds, outer-parallel Blichfeldt~(1929) bounds, Fejes~T\'oth--Kuperberg~(1993) refined Blichfeldt bounds, and Kusner's~(2014) asymptotic slab bound---remain analytically trivial ($\ge 1$) throughout $h \in (0, 4.36]$. Using $\RP$ harmonic--semidefinite programming at harmonic truncation $L = 2$ and radial degree $D = 5$, we construct exact rational polynomial--Gaussian Cohn--Elkies / de~Oliveira Filho--Vallentin kernels and prove
+\[
+\begin{aligned}
+\delta_{\mathrm{cong}}(C_{3/4})  &\le 0.960232252, & \delta_{\mathrm{cong}}(C_{9/10}) &\le 0.943955507, & \delta_{\mathrm{cong}}(C_1) &\le 0.946125014, \\
+\delta_{\mathrm{cong}}(C_{11/10}) &\le 0.953202547, & \delta_{\mathrm{cong}}(C_{5/4}) &\le 0.971719681,
+\end{aligned}
+\]
+closing $30.4\%$ to $60.2\%$ of the open gap between the trivial bound~$1$ and the parallel hexagonal layer density $\pi/\sqrt{12}$ (and $57.9\%$ at the unit cylinder $C_1$). To handle the sharp circular rims of $C_h$, we use a hybrid formal certification architecture: (i)~\code{Solution.lean} in pure Lean~4 (\code{v4.36.0} + Mathlib) formally proves the five conditional density implications---including the $\SE$ Cohn--Elkies packing theorem and concrete polynomial--Gaussian Poisson summation identity, cylinder volume $\pi h/4$, all $10$ Fourier positive-semidefinite blocks ($m = 0,\dots,4$), all $8$ active frequency-zero Legendre blocks, a $21$-block $D_4$-symmetric far-field Putinar sum-of-squares certificate for $\|x\|^2 \ge 1 + h^2$, and an exact algebraic reduction of the compact contact shell $\|x\|^2 \le 1 + h^2$ to singularity-free orthonormal bisector coordinates $(x_1, x_2, x_3, t) \in [0,\infty)^3 \times [0, 107/256]$ ($t = \tan(\theta/2)$ where $\theta = \frac{1}{2}\angle(u, v) \in [0, \pi/4]$)---with zero \code{sorry} in the proof closure, zero \code{native\_decide}, zero floating-point arithmetic, and standard axioms only, checked across three independent Lean~4 kernel implementations (\code{lean}, \code{nanoda\_bin}, \code{con-ron --verified}) plus a fresh environment replay (\code{leanchecker --fresh}) and \code{lake comparator}; (ii)~the explicit contact-shell premises for $s < 1 + h^2$ on the exact same rational polynomials (authoritatively linked to both \code{Solution} and isolated \code{Challenge} via compiled Lean \code{rfl} proofs against an isolated \code{Init}-only reference module \code{QratRef}) are discharged with zero unresolved regions by two trusted C++17 certificate-checking verifiers with independent interval arithmetic implementations and shared certificate semantics---an IEEE-754 \code{FE\_UPWARD} directed-rounding interval verifier and a pure 128-bit fixed-point integer ($2^{-48}$) verifier with exact 256-bit multiplication and zero floating-point types---across Apple Clang~21, GNU GCC~15, and Clang ASan+UBSan, corroborated by a zero-dependency Python exact-rational auditor and $124$ adversarial negative controls ($112$ rejected subprocess forgeries and $12$ Lean kernel-proved negative Boolean controls).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A finite flat-ended right circular cylinder of diameter~$1$ (radius $1/2$) and height (aspect ratio) $h = L/D > 0$, centered at $x \in \R^3$ with unit axis direction $u \in S^2$, is the compact convex body
+\begin{equation}\label{eq:cylrot}
+  C_h(x, u) \;:=\; \Bigl\{y \in \R^3 \;:\; \|y - x\|^2 - \langle y - x, u\rangle^2 \le \tfrac{1}{4} \;\wedge\; \bigl|\langle y - x, u\rangle\bigr| \le \tfrac{h}{2}\Bigr\},
+\end{equation}
+whose Euclidean volume is $\vol(C_h(x, u)) = \frac{\pi}{4} h$. Because $C_h(x, -u) = C_h(x, u)$, the cylinder's orientation descends from $\SO$ to the real projective plane $\RP = S^2/\{\pm 1\}$. Finite circular cylinders are among the most ubiquitous geometric shapes in science and industry---from beverage cans and palletization, pharmaceutical glass vials and pen cartridges, and cylindrical dairy containers to granular rod beds, colloidal disks, and computational discrete geometry~\cite{BezdekKuperberg1990,TorquatoJiao2009,Kusner2014}.
+
+A family $X \subset \R^3 \times S^2$ of center--axis pairs forms a \emph{congruent packing} of $C_h$ if $\|u\| = 1$ for every $(x, u) \in X$ and the open interiors $\operatorname{int}(C_h(x, u))$ are pairwise disjoint (boundary contact is allowed). The \emph{upper congruent packing density} of $C_h$ is
+\begin{equation}\label{eq:delta-cong}
+  \delta_{\mathrm{cong}}(C_h) \;:=\; \sup_{X\text{ congruent packing}} \limsup_{R \to \infty} \frac{\vol\Bigl(\bigl(\bigcup_{(x,u)\in X} C_h(x, u)\bigr) \cap B^3(0, R)\Bigr)}{\vol\bigl(B^3(0, R)\bigr)}.
+\end{equation}
+
+\subsection{Translative vs.\ Congruent Packings and Prior Bounds}
+
+A sharp geometric dichotomy separates parallel (translative) and freely rotating (congruent) packings of finite cylinders:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Translative packings are classically solved.} If all cylinders share a common axis $u = e_3$, then $C_h = D^2(1/2) \times [-h/2, h/2]$ is a Cartesian product, and slicing perpendicular to $e_3$ via Thue's / Fejes~T\'oth's 2D disk packing theorem immediately gives the exact translative density $\delta_T(C_h) = \pi/\sqrt{12} \approx 0.90689968$ for every $h > 0$. Stacking optimal hexagonal layers of parallel cylinders therefore establishes the universal congruent lower bound
+  \begin{equation}\label{eq:lower-bound}
+    \delta_{\mathrm{cong}}(C_h) \;\ge\; \frac{\pi}{\sqrt{12}} \;\approx\; 0.90689968 \qquad (\forall\, h > 0).
+  \end{equation}
+  \item \textbf{Infinite vs.\ finite congruent cylinders and Wilker's conjecture.} Bezdek and Kuperberg~\cite{BezdekKuperberg1990} proved that \emph{infinite} congruent circular cylinders satisfy $\delta_{\mathrm{cong}}(C_\infty) = \pi/\sqrt{12}$. For \emph{finite} $h > 0$, however, non-parallel cylinders can tilt and interleave in $\R^3$, breaking planar slicing; Wilker's conjecture (discussed in Kusner~\cite{Kusner2014}) that $\delta_{\mathrm{cong}}(C_h) = \pi/\sqrt{12}$ remains open for every finite $h > 0$.
+  \item \textbf{Analytic triviality of four classical upper-bound families for $h \le 4.36$.} Four standard classical families provide rigorous congruent upper bounds for convex bodies in $\R^3$, yet each yields only trivial values $\ge 1$ across the entire continuum $h \in (0, 4.36]$:
+  \begin{enumerate}[leftmargin=1.6em]
+    \item \emph{Inscribed $k$-ball Kepler bound:} Fitting $k = \max(1, \lfloor h \rfloor)$ interior-disjoint balls of diameter $\min(1, h)$ inside $C_h$ and invoking Hales' Kepler theorem~\cite{Hales2005,Hales2017} gives
+    \[
+      \delta_{\mathrm{cong}}(C_h) \;\le\; \frac{\frac{\pi}{4} h}{k \cdot \frac{\pi}{6}\min(1,h)^3}\cdot \frac{\pi}{\sqrt{18}} \;\ge\; \frac{3}{2}\cdot \frac{\pi}{\sqrt{18}} \;=\; \frac{\pi}{2\sqrt{2}} \;\approx\; 1.110721 \qquad (\forall\, h > 0),
+    \]
+    which never drops below~$1$ for any $h > 0$.
+    \item \emph{Blichfeldt~(1929) and Fejes~T\'oth--Kuperberg~(1993) outer-parallel bounds:} For $r \in [0,\allowbreak \min(1/2, h/2)]$, replace $C_h$ by the inner parallel cylinder $K_r := D^2(a) \times [-b/2, b/2]$ with $a := 1/2 - r \ge 0$ and $b := h - 2r \ge 0$, whose volume, surface area, and total mean curvature are $V_0 = \pi a^2 b$, $S_0 = 2\pi a(a + b)$, and $M_0 = \pi^2 a + \pi b$. By Fejes~T\'oth and Kuperberg's convex-body lifting theorem~\cite{FejesTothKuperberg1993} (see also~\cite{FejesTothFodorVigh2015}) combined with Steiner's formula, any admissible radial density gauge $f : [0, \infty) \to [0, 1]$ normalized by $f(0) = 1$ (with $r = 0$ taken by continuous extension so the inner-body weight is $f(0)V_0 = V_0$) and moments $I_j := j\int_0^\infty \rho^{j-1} f(\rho)\,d\rho$ ($j = 1,2,3$) yields weighted outer-parallel volume $M(r) = V_0 + S_0 r I_1 + M_0 r^2 I_2 + \frac{4\pi}{3} r^3 I_3$, and exact algebraic expansion gives
+    \begin{equation}\label{eq:steiner-diff}
+      \frac{M(r) - \vol(C_h)}{\pi} \;=\; 2a(a+b)r(I_1 - 1) + r^2\Bigl[(\pi I_2 - 4)a + (I_2 - 1)b + \bigl(\tfrac{4}{3} I_3 - 2\bigr)r\Bigr].
+    \end{equation}
+    For Blichfeldt's parabolic gauge $f_0(\rho) := \max(1 - \rho^2/2, 0)$~\cite{Blichfeldt1929}, the moments $(J_1, J_2, J_3) = (\frac{2\sqrt{2}}{3}, 1, \frac{4\sqrt{2}}{5})$ satisfy $J_1 - 1 < 0$, $\pi J_2 - 4 < 0$, $J_2 - 1 = 0$, and $\frac{4}{3}J_3 - 2 < 0$, so $M(r) \le \vol(C_h)$ and $\vol(C_h)/M(r) \ge 1$ for \emph{every} $h > 0$ and $r \in [0, \min(1/2, h/2)]$ (optimal bound~$1$ at $r = 0$). For Blichfeldt's piecewise-parabolic refined gauge $f_*(\rho) := 1 - f_0(2 - \rho)$ for $\rho \in [0, 1)$ and $f_*(\rho) := f_0(\rho)$ for $\rho \ge 1$ (lifted to general convex bodies in~\cite{FejesTothKuperberg1993}), exact integration gives $I_1 = 1$, $I_2 = \frac{29}{6} - \frac{8\sqrt{2}}{3} \approx 1.062097$, and $I_3 = \frac{25}{2} - 8\sqrt{2} \approx 1.186292$, so the first term of~\eqref{eq:steiner-diff} vanishes and the bracket $B_h(r) := (\pi I_2 - 4)a + (I_2 - 1)b + (\frac{4}{3}I_3 - 2)r$ is affine in $r$ and increasing in $h$. For $h < 1$, both $\pi I_2 - 4 \approx -0.6633 < 0$ and $\frac{4}{3}I_3 - 2 \approx -0.4183 < 0$ make $B_h(r) < 0$ at $r = 0$ and $r = h/2$ ($b = 0$); for $h \in [1, 4.36]$, $B_{4.36}(0) \approx -0.060918 < 0$ and $B_{4.36}(1/2) \approx -0.000493 < 0$. Hence $M(r) \le \vol(C_h)$ and the Fejes~T\'oth--Kuperberg bound equals~$1$ for all $h \in (0, 4.36]$, crossing below~$1$ analytically only at $h^* = 1 + (1 - \frac{2}{3}I_3)/(I_2 - 1) \approx 4.367931$ (reaching $0.9922$ at $h = 5.0$, while the inscribed capsule at $r = 1/2$ gives $1.2644$ at $h = 1$ and $1.0057$ at $h = 4.0$).
+    \item \emph{Kusner~(2014) asymptotic bound:} Extending Bezdek--Kuperberg's slab method to long finite cylinders, Kusner~\cite{Kusner2014} (Corollary~4 and Theorem~16 in arXiv:1309.6996v1) established an explicit high-aspect-ratio bound whose simplified consequence under unit-diameter normalization is $\delta_{\mathrm{cong}}(C_h) \le \pi/\sqrt{12} + 5/h$ (nontrivial only for $h > 5/(1 - \pi/\sqrt{12}) \approx 53.706$; the sharper unsimplified expression in Corollary~4 becomes nontrivial near $h \approx 52.57$, still well above $4.36$).
+  \end{enumerate}
+\end{itemize}
+To our knowledge, no prior explicit rigorous numerical upper bound strictly below~$1$ has been established for freely rotating finite circular cylinders $C_h$ in the moderate aspect-ratio regime $h \in [3/4, 5/4]$.
+
+\subsection{Main Theorem}
+
+\begin{theorem}[Certified Congruent Upper Bounds for Finite Circular Cylinders]\label{thm:main}
+For freely rotating congruent packings of unit-diameter finite flat-ended 3D circular cylinders $C_h = D^2(1/2) \times [-h/2, h/2]$, the upper congruent packing density satisfies
+\begin{align*}
+  \delta_{\mathrm{cong}}(C_{3/4})   &\le \frac{960\,232\,252}{10^9} = 0.960232252, &
+  \delta_{\mathrm{cong}}(C_{9/10})  &\le \frac{943\,955\,507}{10^9} = 0.943955507, \\
+  \delta_{\mathrm{cong}}(C_{1})     &\le \frac{946\,125\,014}{10^9} = 0.946125014, &
+  \delta_{\mathrm{cong}}(C_{11/10}) &\le \frac{953\,202\,547}{10^9} = 0.953202547, \\
+  \delta_{\mathrm{cong}}(C_{5/4})   &\le \frac{971\,719\,681}{10^9} = 0.971719681.
+\end{align*}
+Each inequality is certified at harmonic truncation $L = 2$ and radial degree $D = 5$ by a formally verified Lean~4 (\code{v4.36.0}) conditional reduction theorem coupled with a computer-assisted contact-shell proof tree (verified outside Lean by two trusted C++17 certificate-checking verifiers with independent interval arithmetic backends and zero unresolved regions).
+\end{theorem}
+
+Table~\ref{tab:main} summarizes the five certified bounds alongside the four classical rigorous upper-bound families and the percentage of the open gap $(1 - \pi/\sqrt{12}) \approx 0.093100$ closed below~$1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $\SE$ harmonic--SDP ($L = 2, D = 5$) upper bounds on $\delta_{\mathrm{cong}}(C_h)$ compared against the parallel hexagonal lower bound $\pi/\sqrt{12} \approx 0.906900$ and the four classical rigorous upper-bound families (Kepler inscribed balls, Blichfeldt~1929, Fejes~T\'oth--Kuperberg~1993, and Kusner~2014 simplified bound $\pi/\sqrt{12}+5/h$). Gap closure is $100\times (1 - U/10^9)/(1 - \pi/\sqrt{12})$.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}cccccccr@{}}
+\toprule
+$h = L/D$ & $r_a$ & Kepler & Blich.\ / FTK-93 & Kusner & \textbf{Certified $U/10^9$} & \textbf{Gap closure} & Shell leaves \\
+\midrule
+$3/4$   & $9/5$ & $1.9746$ & $1.0000$ & $7.5736$ & $\mathbf{0.960232252}$ & $\mathbf{42.71\%}$ & $1{,}167{,}955$ \\
+$9/10$  & $8/5$ & $1.3713$ & $1.0000$ & $6.4625$ & $\mathbf{0.943955507}$ & $\mathbf{60.20\%}$ & $971{,}965$ \\
+$1$     & $8/5$ & $1.1107$ & $1.0000$ & $5.9069$ & $\mathbf{0.946125014}$ & $\mathbf{57.87\%}$ & $1{,}454{,}196$ \\
+$11/10$ & $3/2$ & $1.2218$ & $1.0000$ & $5.4524$ & $\mathbf{0.953202547}$ & $\mathbf{50.27\%}$ & $2{,}051{,}469$ \\
+$5/4$   & $7/5$ & $1.3884$ & $1.0000$ & $4.9069$ & $\mathbf{0.971719681}$ & $\mathbf{30.38\%}$ & $2{,}062{,}709$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texorpdfstring{$\SE$}{SE(3)} Harmonic--SDP Framework and Exact Rational Fourier Certification}
+
+Building on the packing bounds of Cohn--Elkies~\cite{CohnElkies2003} and de~Oliveira Filho--Vallentin~\cite{dOFV2019} (and our companion spherocylinder formalizations~\cite{Houlberg2026a,Houlberg2026b}), we use $O(3)$-invariant polynomial--Gaussian kernels of the form
+\begin{equation}\label{eq:kernel}
+  f(x; u, v) \;=\; Q\bigl(\|x\|^2,\; x\cdot u,\; x\cdot v,\; u\cdot v\bigr)\, e^{-a\|x\|^2}, \qquad a = r_a^2 \in \Q_{>0},
+\end{equation}
+where $Q(s, p_1, p_2, \eta) \in \Q[s, p_1, p_2, \eta]$ is symmetric under the $8$-element dihedral symmetry group $D_4$ generated by axis swap $(p_1, p_2, \eta) \mapsto (p_2, p_1, \eta)$, central inversion $(p_1, p_2, \eta) \mapsto (-p_1, -p_2, \eta)$, and single-axis sign flip $(p_1, p_2, \eta) \mapsto (-p_1, p_2, -\eta)$. At harmonic truncation $L = 2$ and radial degree $D = 5$, $Q$ lies in the $62$-dimensional space spanned by symmetrized monomials $s^k \cdot \frac{1}{2}(p_1^{i_1} p_2^{i_2} + p_1^{i_2} p_2^{i_1}) \eta^j$ with $i_1 \le i_2$, $i_1 + i_2 \equiv 0 \pmod{2}$, $i_1 + j \equiv 0 \pmod{2}$, $i_1 + j \le 2L$, $i_2 + j \le 2L$, and $k + (i_1 + i_2)/2 \le D$. In our offline numerical experiments, $L = 1$ did not break the trivial bound~$1$ for flat-ended cylinders (heuristically, the monotone second Legendre harmonic $P_2(\cos\theta)$ does not resolve the $45^\circ$ circular rim cleanly from axial and radial contacts), whereas $L = 2$ ($P_4$) is the first truncation in our experiments to yield nontrivial bounds below~$1$.
+
+\begin{proposition}[Congruent Cohn--Elkies Master Bound for $C_h$]\label{prop:master}
+Let $h > 0$, $r_a > 0$, let $Q \in \Q[s, p_1, p_2, \eta]$ be $D_4$-invariant (so $f(-x; u, v) = f(x; u, v)$ is even and its spatial Fourier transform $\widehat{f}$ is real-valued), and let $f(x; u, v) = Q(\|x\|^2, x\cdot u, x\cdot v, u\cdot v)\, e^{-r_a^2 \|x\|^2}$ satisfy the 3D periodic Poisson summation identity with $\widehat{f}(\xi; u, v) = (\sqrt{\pi}/r_a)^3 \widehat{Q}(\frac{\pi}{r_a}\xi; u, v)\, e^{-\|\frac{\pi}{r_a}\xi\|^2}$ (which coincides with $\int_{\R^3} f(x;u,v) e^{-2\pi i\langle x,\xi\rangle}\,dx$ for every polynomial--Gaussian kernel). Suppose:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Fourier positive semidefiniteness:} For every $\xi \in \R^3$, finite set $A \subset \R^3 \times S^2$, and weights $r : A \to \R$, $\sum_{p,q \in A} r_p r_q \widehat{f}(\xi; u_p, u_q) \ge 0$.
+  \item \textbf{Frequency-zero dominance:} For every finite $A \subset \R^3 \times S^2$, $\sum_{p,q \in A} \bigl(\widehat{f}(0; u_p, u_q) - (\sqrt{\pi}/r_a)^3\bigr) \ge 0$. This is implied by nonnegativity of all Legendre coefficients of $\widehat{Q}(0; u, v) - 1 = \sum_{\ell=0}^L c_\ell P_{2\ell}(u\cdot v)$ ($c_\ell \ge 0$), which guarantees positive semidefiniteness of the frequency-zero kernel $\widehat{Q}(0; \cdot, \cdot) - 1$ over every finite configuration even when $\widehat{Q}(0; u, v) < 1$ pointwise for some angles.
+  \item \textbf{Exterior nonpositivity:} Whenever $\|u\| = \|v\| = 1$ and $\operatorname{int}(C_h(x, u)) \cap \operatorname{int}(C_h(0, v)) = \emptyset$, we have $Q(\|x\|^2, x\cdot u, x\cdot v, u\cdot v) \le 0$.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:master-bound}
+  \delta_{\mathrm{cong}}(C_h) \;\le\; \vol(C_h)\,\frac{r_a^3}{\pi^{3/2}}\, Q(0, 0, 0, 1) \;=\; \frac{h\, r_a^3\, Q(0, 0, 0, 1)}{4\sqrt{\pi}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $X \subset \R^3 \times S^2$ be any congruent packing of $C_h$, let $r_C := \frac{1}{2}\sqrt{1 + h^2} < \frac{h+2}{2}$ be the circumradius of $C_h$, and fix a box half-side $S > 0$ independently of $R$. Because every $C_h(x, u)$ contains an open ball of radius $\min(1, h)/2$ and these open balls are pairwise disjoint, any bounded cube translate $Q_c := c + [-S, S]^3$ ($c \in \R^3$) contains only finitely many centers, so $A := \{(x, u) \in X : x \in Q_c\}$ is finite with cardinality $N := |A|$. Choose periodic box side $L_{\mathrm{box}} := 2S + 2(h + 2)$. For every $(x_p, u_p), (x_q, u_q) \in A$ and $m \in L_{\mathrm{box}}\Z^3$: if $m = 0$ and $p \neq q$, then $C_h(x_p, u_p)$ and $C_h(x_q, u_q)$ are interior-disjoint by packing; if $m \neq 0$, then $\|x_p - x_q + m\| \ge L_{\mathrm{box}} - 2S = 2(h + 2) > 2r_C$, so $C_h(x_p - x_q + m, u_p)$ and $C_h(0, u_q)$ are again interior-disjoint. By~(3), every spatial term except $(p = q, m = 0)$ is nonpositive, hence
+\[
+  \sum_{p,q \in A} \sum_{m \in L_{\mathrm{box}}\Z^3} f(x_p - x_q + m;\, u_p, u_q) \;\le\; \sum_{p \in A} f(0;\, u_p, u_p) \;=\; N\, Q(0, 0, 0, 1).
+\]
+Applying 3D periodic Poisson summation on $L_{\mathrm{box}}\Z^3$ rewrites the left-hand side as
+\[
+  L_{\mathrm{box}}^{-3} \sum_{k \in L_{\mathrm{box}}^{-1}\Z^3} \sum_{p,q \in A} \Bigl(\cos(2\pi \langle k, x_p\rangle)\cos(2\pi \langle k, x_q\rangle) + \sin(2\pi \langle k, x_p\rangle)\sin(2\pi \langle k, x_q\rangle)\Bigr)\,\widehat{f}(k; u_p, u_q),
+\]
+where the imaginary sine--cosine cross-terms cancel by symmetry of $\widehat{f}(k; u_p, u_q)$ in $(p,q)$. By~(1), every $k \neq 0$ term is nonnegative, while~(2) bounds the $k = 0$ term below by $L_{\mathrm{box}}^{-3}(\sqrt{\pi}/r_a)^3 N^2$. Applying the same inequality to a singleton $A = \{(0, u)\}$ yields $(\sqrt{\pi}/r_a)^3 \le L_{\mathrm{box}}^3 Q(0,0,0,1)$, so $Q(0,0,0,1) > 0$. Multiplying through by $L_{\mathrm{box}}^3$ gives
+\[
+  \left(\frac{\sqrt{\pi}}{r_a}\right)^3 N^2 \;\le\; L_{\mathrm{box}}^3\, N\, Q(0, 0, 0, 1) \qquad\Longrightarrow\qquad N \;\le\; L_{\mathrm{box}}^3\,\frac{r_a^3}{\pi^{3/2}}\,Q(0, 0, 0, 1),
+\]
+where the implication holds trivially for $N = 0$ because the right-hand side is positive, and by dividing by $N$ when $N \ge 1$.
+For fixed $S > 0$ and large $R > 0$, any cylinder intersecting $B_R := B^3(0, R)$ has center inside $B_{R + r_C}$. Tile $\R^3$ by pairwise-disjoint half-open cubes of side $2S$; every cube meeting $B_{R + r_C}$ lies inside $B_{R + r_C + 2\sqrt{3}\,S}$, so the number of such cubes is at most $\vol(B_{R + r_C + 2\sqrt{3}\,S}) / (2S)^3$. Applying the uniform cube-count bound to each such cube gives $\vol((\bigcup_X C_h) \cap B_R) / \vol(B_R) \le \frac{\vol(B_{R + r_C + 2\sqrt{3}\,S})}{\vol(B_R)} \cdot \frac{L_{\mathrm{box}}^3}{(2S)^3}\,\vol(C_h)\,\frac{r_a^3}{\pi^{3/2}}\,Q(0,0,0,1)$. Taking $\limsup_{R \to \infty}$ first (for fixed $S$) drives the ball-volume ratio to~$1$, and then letting $S \to \infty$ drives $L_{\mathrm{box}}^3 / (2S)^3 = (1 + (h+2)/S)^3 \to 1$, which yields
+\[
+  \limsup_{R \to \infty} \frac{\vol\bigl((\bigcup_{X} C_h) \cap B_R\bigr)}{\vol(B_R)} \;\le\; \vol(C_h)\,\frac{r_a^3}{\pi^{3/2}}\,Q(0, 0, 0, 1).
+\]
+\end{proof}
+
+In Lean~4, the abstract packing theorem \code{CongruentCylinders.\allowbreak deltaCong\_le\_of\_kernel} takes a \code{Kernel\allowbreak Witness} packaging the periodic \code{PoissonPair} summability and summation identity together with items~(1)--(3) and proves~\eqref{eq:master-bound} using periodic boxes of side $2S + 2(h+2)$ and an exact measure-preserving product decomposition establishing $\vol(C_h(x, u)) = \pi h / 4$ (\code{CongruentCylinders.\allowbreak volume\_CylRot}). For every concrete polynomial--Gaussian kernel of the certified form, \code{CongruentCylinders.\allowbreak poissonPair\_kernel} (\code{Kernel\allowbreak Fourier.lean}) constructs the required \code{PoissonPair} directly from 1D Hermite--Gaussian Poisson summation, and \code{CongruentCylinders.\allowbreak deltaCong\_le\_of\_cert} (\code{CertVerify.lean}) assembles the complete certified bound.
+
+\subsection{Exact Rational Fourier PSD and Frequency-Zero Certificates}
+
+Using the exact differential-operator action of multiplication by $x_j$ in frequency space, $\widehat{Q}(w; u, v)$ is computed in exact rational arithmetic $\Q[t, p_1, p_2, \eta]$ with $t = \|w\|^2$. Rotating $w$ to $\|w\| e_3$ and setting $z_1 := u_z$, $z_2 := v_z$ in the rotated frequency frame splits $\widehat{Q}$ into azimuthal Fourier orders $m \in \{0, 1, 2, 3, 4\}$:
+\begin{equation}\label{eq:fourier-sos}
+  \widehat{Q}(t, \sqrt{t} z_1, \sqrt{t} z_2, \eta) \;=\; \sum_{m=0}^{4} C_m(u, v) \Bigl(\phi_{m,0}(t, z_1)^\top G_{m,0}\, \phi_{m,0}(t, z_2) + 2t\,\phi_{m,1}(t, z_1)^\top G_{m,1}\, \phi_{m,1}(t, z_2)\Bigr),
+\end{equation}
+where $C_m(u, v) = \operatorname{Re}\bigl((u_x + i u_y)^m (v_x - i v_y)^m\bigr)$ is a polynomial in $(z_1, z_2, \eta)$ of total degree~$2m$ (degree at most~$m$ in each of $z_1, z_2, \eta$ separately; e.g.\ $C_1 = \eta - z_1 z_2$, $C_2 = 2(\eta - z_1 z_2)^2 - (1-z_1^2)(1-z_2^2)$), and $\phi_{m,\varepsilon}(t, z)$ collects the Laguerre--Legendre basis polynomials $L_p(2t)\, \widetilde{P}_{2\ell}^{(m)}(z)$ for $\lceil m/2 \rceil \le \ell \le 2$ and $0 \le p \le d := \lfloor (5 - \varepsilon)/2 \rfloor$, with $L_p(2t) := \sum_{i=0}^p \frac{(-1)^i}{i!}\binom{p}{i}(2t)^i$ and integer-normalized Legendre factors
+\[
+\begin{aligned}
+  \widetilde{P}_0^{(0)} &= 1, & \widetilde{P}_2^{(0)} &= 3z^2 - 1, & \widetilde{P}_4^{(0)} &= 35z^4 - 30z^2 + 3, & \widetilde{P}_2^{(1)} &= z, & \widetilde{P}_4^{(1)} &= 7z^3 - 3z, \\
+  \widetilde{P}_2^{(2)} &= 1, & \widetilde{P}_4^{(2)} &= 7z^2 - 1, & \widetilde{P}_4^{(3)} &= z, & \widetilde{P}_4^{(4)} &= 1.
+\end{aligned}
+\]
+The $10$ exact rational symmetric PSD blocks $G_{m,\varepsilon} = W_{m,\varepsilon} / D_{G,m,\varepsilon} \succeq 0$ have dimension at most $9 \times 9$. (During Lean emission in \code{emit\_lean\_certs.py}, the $d!$ denominator in $L_p(2t)$ is cleared into integer-coefficient basis vectors $d!\,\phi_{m,\varepsilon}$ and compensated by scaling each Fourier block weight by $1/(d!)^2$, leaving~\eqref{eq:fourier-sos} identical.) Frequency-zero Legendre nonnegativity $\widehat{Q}(0; u, v) - 1 = \sum_{\ell=0}^2 c_\ell P_{2\ell}(\eta)$ with $c_\ell \ge 0$ decomposes via the spherical harmonic addition theorem into $1\times 1$ kernel blocks; in all five certificates $c_0 = 0$ identically, leaving $3 + 5 = 8$ active positive $1\times 1$ blocks.
+
+Every symmetric rational Gram matrix $G = W / D_G$ ($W \in \Z^{n\times n}$, $D_G \in \N_{>0}$) is archived in JSON with an integer Cholesky-like witness $R_{\mathrm{JSON}} \in \Z^{n\times n}$ and positive integer scale $S$ such that $S^2 W - R_{\mathrm{JSON}}^\top R_{\mathrm{JSON}}$ is diagonally dominant. During Lean emission (\code{emit\_lean\_certs.py}), $R_{\mathrm{JSON}}$ is transposed and compressed by dyadic rounding $R'_{ij} := \lfloor 2^t (R_{\mathrm{JSON}}^\top)_{ij} / S + \tfrac{1}{2}\rfloor$ with $S_2 = 4^{\max(t, 0)}$ and $C = 4^{\max(-t, 0)}$, searching $t \in \{\operatorname{bit\_length}(S) - \operatorname{bit\_length}(\max |R_{\mathrm{JSON}}|), \dots, \operatorname{bit\_length}(S)\}$ for the first integer $t$ satisfying the stricter $2\times$ margin $E_{ii} \ge 2\sum_{j \neq i} |E_{ij}|$ on $E := S_2 W - C R'(R')^\top$ (or falling back directly to $(S_2, C, R') = (S^2, 1, R_{\mathrm{JSON}}^\top)$ under the same check), which a fortiori ensures diagonal dominance $E_{ii} \ge \sum_{j \neq i} |E_{ij}|$. This implies $v^\top W v \ge 0$ by square completion with zero square roots or floating-point arithmetic, formally proved in Lean~4 by \code{CongruentCylinders.\allowbreak psdOK\_sound}. (Strict positive definiteness of all $155$ Gram matrices is not required by the Lean proof and was checked separately offline.)
+
+\section{Far-Field Putinar SOS (\texorpdfstring{$\|x\|^2 \ge 1 + h^2$}{s >= 1 + h*h})}
+
+Because every point $y \in C_h(x, u)$ satisfies $\|y - x\|^2 \le \frac{1}{4} + \frac{h^2}{4}$, any two cylinders with center separation $\|x\|^2 \ge R_2 := 1 + h^2$ are automatically interior-disjoint. The unbounded far-field exterior $\{s \ge R_2\}$ is therefore characterized purely by the Gram-matrix semialgebraic region in the shifted coordinate $u_s := s - R_2 \ge 0$:
+\begin{equation}\label{eq:farfield}
+  \mathcal{F}_{R_2} \;:=\; \Bigl\{(u_s, p_1, p_2, \eta) \;:\; u_s \ge 0,\; 1 - \eta^2 \ge 0,\; u_s + R_2 - p_1^2 \ge 0,\; u_s + R_2 - p_2^2 \ge 0,\; G_{\mathrm{gram}} \ge 0\Bigr\},
+\end{equation}
+where $G_{\mathrm{gram}} := (u_s + R_2)(1 - \eta^2) - (p_1^2 + p_2^2 - 2\eta p_1 p_2) \ge 0$ is the $3\times 3$ Gram determinant of $(x, u, v)$.
+
+Writing $z = (u_s, p_1, p_2, \eta)$, each far-field certificate establishes the exact $D_4$-averaged Putinar sum-of-squares polynomial identity
+\begin{equation}\label{eq:farfield-sos}
+  -Q(u_s + R_2, p_1, p_2, \eta) \;=\; \frac{1}{8}\sum_{\sigma \in D_4} \sum_{b=1}^{21} \bigl(g_b\,\phi_b^\top G_b\,\phi_b\bigr)(\sigma z),
+\end{equation}
+where $G_b = W_b / D_{G,b} \succeq 0$ are $21$ exact rational symmetric PSD Gram matrices (certified via \code{CongruentCylinders.\allowbreak psdOK\_sound}) partitioned across the five nonnegative multipliers $g_b \in \{1,\, u_s,\, 1-\eta^2,\, G_{\mathrm{gram}},\, u_s + R_2 - p_1^2\}$ and $D_4$-symmetry-adapted monomial bases $\phi_b$ (five isotypic blocks \code{FF\_<g>\_u0\_p}, \code{u0\_m}, \code{u1\_p}, \code{u1\_m}, \code{2d} for each of the four $D_4$-invariant multipliers $\{1, u_s, 1-\eta^2, G_{\mathrm{gram}}\}$ of weighted degree $(2D - \deg_w g_b)/2$ and $\eta$-degree $(2L - \deg_\eta g_b)/2$, plus the single even-parity principal-minor block \code{FF\_s1\_p00} for $g_b = u_s + R_2 - p_1^2$; maximum block dimension $30$, $146$ exact polynomial identities). Because every $g_b(\sigma z) \ge 0$ on $\mathcal{F}_{R_2}$ (with $D_4$ averaging mapping $u_s + R_2 - p_1^2$ symmetrically onto $\{u_s + R_2 - p_1^2,\, u_s + R_2 - p_2^2\}$), identity~\eqref{eq:farfield-sos} proves $Q(s, p_1, p_2, \eta) \le 0$ for all $s \ge 1 + h^2$.
+
+\begin{remark}[Facial Singularity and Numerical Interior Slack]
+At $\eta = \pm 1$, the $3\times 3$ Gram determinant $G_{\mathrm{gram}} = -(p_1 \mp p_2)^2$ vanishes along the parallel-axis locus $p_1 = \pm p_2$. In our numerical SDP diagnostics, a four-multiplier Putinar ansatz using only $\{1, u_s, 1-\eta^2, G_{\mathrm{gram}}\}$ exhibited vanishing interior slack (observed $t_{\max} \approx 0$), obstructing exact rational rounding. Adjoining the $D_4$-averaged $2\times 2$ principal-minor block \code{FF\_s1\_p00} for $u_s + R_2 - p_1^2 \ge 0$ restored full numerical interior slack (observed $t_{\max} = 1.000$).
+\end{remark}
+
+In Stage~2 of offline certificate construction, maximizing uniform interior PSD slack $t_{\mathrm{slack}}$ across all $31$ blocks ($10$ Fourier $+$ $21$ Far-Field) with a $0.2\%$ objective backoff achieves numerical slack in $[6.2699, 7.40]\times 10^{-7}$. Dyadic rounding at $2^{-40}$ followed by QR-pivoted exact-$\Q$ linear residual absorption leaves zero nonzero residual coefficients across every polynomial identity while preserving \code{CholeskyNat} diagonal dominance (\code{min\_dd = 1.0000}) on all $31/31$ blocks for every aspect ratio.
+
+\section{Singularity-Free Orthonormal Bisector-Frame Reduction and Contact-Shell Certification}
+
+Unlike smooth spherocylinders---whose non-overlap condition is a convex quadratic distance between two line segments admitting an exact three-chart KKT semi-algebraic cover in $(s, p_1, p_2, \eta)$~\cite{Houlberg2026b}---finite flat-ended cylinders have sharp circular rims whose overlap boundary is a piecewise algebraic surface of high degree involving elliptic rim--rim contact. Directly certifying $Q \le 0$ in invariant coordinates $(s, p_1, p_2, \eta)$ also suffers from severe coordinate singularities as $\eta \to 1$ (parallel axes, where $\|u - v\| = \sqrt{2(1-\eta)}$ vanishes, so the reciprocal normalization factor used to construct the axis-difference direction diverges as $(1-\eta)^{-1/2}$) and as the out-of-plane offset $x_2 \to 0$.
+
+\subsection{Exact Algebraic Bisector-Frame Reduction}
+
+We eliminate both singularities identically by passing to the orthonormal bisector frame of $(u, v)$ parameterized by the rational Weierstrass half-angle $t = \tan(\theta/2)$, where $\theta := \frac{1}{2}\angle(u, v) \in [0, \pi/4]$ (so $u \cdot v = \cos 2\theta = c^2 - s_\theta^2$ and $t \in [0, \sqrt{2}-1]$):
+
+\begin{theorem}[Bisector-Frame Reduction, \code{CongruentCylinders.\allowbreak bisector\_shell\_reduction}]\label{thm:bisector}
+Let $h > 0$ and let $Q : \R^4 \to \R$ be invariant under the $D_4$ symmetries $(p_1, p_2, \eta) \mapsto (p_2, p_1, \eta)$, $(-p_1, -p_2, \eta)$, and $(-p_1, p_2, -\eta)$. Suppose that for every $(x_1, x_2, x_3, t) \in [0,\infty)^3 \times [0, 107/256]$, setting
+\begin{equation}\label{eq:weierstrass}
+\begin{aligned}
+  c(t) &:= \frac{1 - t^2}{1 + t^2}, & s_\theta(t) &:= \frac{2t}{1 + t^2}, \\
+  u(t) &:= (s_\theta, 0, c), & v(t) &:= (-s_\theta, 0, c), & x &:= (x_1, x_2, x_3),
+\end{aligned}
+\end{equation}
+whenever $x_1^2 + x_2^2 + x_3^2 \le 1 + h^2$ and $\operatorname{int}(C_h(x, u(t))) \cap \operatorname{int}(C_h(0, v(t))) = \emptyset$, we have
+\begin{equation}\label{eq:bisector-hyp}
+  Q\bigl(x_1^2 + x_2^2 + x_3^2,\; x_1 s_\theta + x_3 c,\; -x_1 s_\theta + x_3 c,\; c^2 - s_\theta^2\bigr) \;\le\; 0.
+\end{equation}
+Then $Q(\|x\|^2, x\cdot u, x\cdot v, u\cdot v) \le 0$ for \emph{every} interior-disjoint configuration $(x, u, v) \in \R^3 \times S^2 \times S^2$ with $\|x\|^2 \le 1 + h^2$.
+\end{theorem}
+
+\begin{proof}[Proof sketch (fully formalized in Lean~4)]
+Replacing $u$ by $-u$ if needed (which fixes $C_h(x,u)$ and preserves $Q$ by $D_4$-invariance), assume $\eta := u \cdot v \in [0, 1]$. Set $c := \sqrt{(1+\eta)/2} \in [1/\sqrt{2}, 1]$, $s_\theta := \sqrt{(1-\eta)/2} \in [0, 1/\sqrt{2}]$, and $t := s_\theta / (1 + c) \ge 0$. Direct algebra yields $(1 - t^2)/(1 + t^2) = c$, $2t/(1 + t^2) = s_\theta$, and $t^2 + 2t - 1 \le 0$; since $(107/256)^2 + 2(107/256) - 1 = 697/65536 > 0$, it follows purely algebraically (without trigonometry) that $t \in [0, 107/256]$. Construct the orthonormal triple $e_3' = (u+v)/(2c)$, $e_1' = (u-v)/(2s_\theta)$ (or any unit $e_1' \perp e_3'$ when $u = v$), and $e_2' = e_3' \times e_1'$; the corresponding linear isometry $R \in O(3)$ maps $(u, v) \mapsto (u(t), v(t))$ and preserves interior-disjointness. Finally, folding the signs of $y = R x$ into $[0,\infty)^3$ via central negation $z \mapsto -z$ (making $y_3 \ge 0$), reflection $S_1(a,b,c) = (-a,b,c)$ composed with axis swap $T(z) = S_1 y - S_1 z$ (making $y_1 \ge 0$), and reflection $S_2(a,b,c) = (a,-b,c)$ (making $y_2 \ge 0$) preserves both interior-disjointness and the value of $Q$.
+\end{proof}
+
+\subsection{Compact Binary Proof Trees and Rigorous Leaf Enclosures}
+
+Notice that $x_1^2 + x_2^2 + x_3^2 \le 1 + h^2$ implies $(x_1, x_2, x_3, t) \in [0, R_0]^3 \times [0, 107/256]$ for any dyadic $R_0 = r_0 / 16$ satisfying $R_0^2 \ge 1 + h^2$. On this compact $4$D hyperrectangle, every certified polynomial $Q$ is accompanied by a little-endian pre-order binary partition tree (\code{.btree}, with a $24$-byte header containing the $8$-byte magic \code{CYL3BT01}, \code{r0\_16}, \code{tm\_256}, and payload byte length) whose internal nodes (opcodes \code{0x00}--\code{0x03}) bisect one coordinate at an interior point $m \in (\underline{b}, \overline{b})$ (covering $[\underline{b}, \overline{b}] = [\underline{b}, m] \cup [m, \overline{b}]$ with zero gap). Each leaf maps $B = [x_1]\times[x_2]\times[x_3]\times[t]$ via outward interval arithmetic for~\eqref{eq:weierstrass} (dividing only by $1 + t^2 \in [1, 2]$, bounded away from zero) to an enclosing invariant box $I = I_1 \times I_2 \times I_3 \times I_4 \subset \R^4$ for $(s, p_1, p_2, \eta)$, and discharges one of six leaf rules. The two polynomial leaf rules rest on the following elementary lemma:
+
+\begin{lemma}[Rigorous Polynomial Leaf Enclosures]\label{lem:enclosure}
+Let $Q : \R^4 \to \R$ be a polynomial, let $I = \prod_{j=1}^4 [\underline{I_j}, \overline{I_j}] \subset \R^4$ be an enclosing invariant box, and let $c = (c_1, \dots, c_4) \in I$ be any representable point in $I$ with outward radii $r_j \ge \max(\overline{I_j} - c_j,\, c_j - \underline{I_j})$ (so $|z_j - c_j| \le r_j$ for all $z \in I$; both the IEEE-754 \code{FE\_UPWARD} midpoint and the \code{\_\_int128} floored midpoint satisfy $c \in I$).
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Centered mean-value bound (\code{QFast}):} For every $z \in I$,
+  \[
+    Q(z) \;\le\; \overline{Q(c)} \;+\; \sum_{j=1}^{4} r_j \sup_{w \in I} \bigl|\partial_j Q(w)\bigr|.
+  \]
+  \item \textbf{Multivariate Taylor recentering (\code{QTaylor}):} Write $Q(c + \delta) = \sum_{\alpha \in \N^4} A_\alpha \delta^\alpha$ with outward interval enclosures $A_\alpha \in [\underline{A_\alpha}, \overline{A_\alpha}]$. If $\alpha \in (2\N)^4 \setminus \{0\}$ (nonzero with every coordinate exponent $\alpha_j$ even) and $\overline{A_\alpha} \le 0$, then $A_\alpha \delta^\alpha \le 0$ for all $\delta \in \prod_j [-r_j, r_j]$ and this term may be omitted, yielding the outward upper bound $\sup_{z \in I} Q(z) \le \overline{A_0} + \sum_{\alpha \neq 0,\text{ retained}} \max(|\underline{A_\alpha}|, |\overline{A_\alpha}|) \prod_{j=1}^4 r_j^{\alpha_j}$.
+\end{enumerate}
+\end{lemma}
+
+The six leaf opcodes in \code{.btree} are:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{\code{Far} (\code{0x10}):} $\underline{s}(B) \ge 1 + h^2$. Because Lean's far-field theorem \code{CongruentCylinders.\allowbreak Cert.farfield\_nonpos} unconditionally proves $Q \le 0$ for every configuration with $s \ge 1 + h^2$ (including the boundary $s = 1 + h^2$ itself), pruning boxes with $\underline{s}(B) \ge 1 + h^2$ leaves zero boundary gap.
+  \item \textbf{\code{Near} (\code{0x11}):} $\overline{s}(B) < \min(1, h)^2$, so the midpoint $w = \frac{1}{2}x$ lies strictly inside the inscribed open ball of radius $\min(1, h)/2$ of both $C_h(x, u)$ and $C_h(0, v)$ (contradicting interior-disjointness).
+  \item \textbf{\code{QFast} (\code{0x12}) \& \code{QTaylor} (\code{0x13}):} Outward interval evaluation of Lemma~\ref{lem:enclosure}(1) or Lemma~\ref{lem:enclosure}(2) (degree $(5,4,4,4)$) yields a finite upper bound $\overline{Q}(B) \le 0$.
+  \item \textbf{\code{OvMid} (\code{0x14}) \& \code{OvShift} (\code{0x15}):} Explicit overlap witness point $w = \frac{1}{2}x + (d_1, d_2, d_3)$ with $(d_1,d_2,d_3) = (0,0,0)$ or $(d_{1q}, d_{2q}, d_{3q}) \in \Z^3/256$ satisfies the four strict interval inequalities
+  \[
+    \overline{\bigl|\langle w, v\rangle\bigr|} < \tfrac{h}{2}, \quad
+    \overline{\bigl|\langle w - x, u\rangle\bigr|} < \tfrac{h}{2}, \quad
+    \overline{\|w\|^2 - \langle w, v\rangle^2} < \tfrac{1}{4}, \quad
+    \overline{\|w - x\|^2 - \langle w - x, u\rangle^2} < \tfrac{1}{4},
+  \]
+  proving $w \in \operatorname{int}(C_h(x,u)) \cap \operatorname{int}(C_h(0,v))$ uniformly for every configuration in $B$ with zero divisions by $x_2$ or $\sqrt{1-\eta}$.
+\end{enumerate}
+
+Finite termination of the contact-shell partition across all five aspect ratios is established directly by the five archived complete finite binary proof trees containing zero unresolved leaves ($0.97\text{M}$ to $2.06\text{M}$ leaves, compressing to $838\text{--}1{,}540\text{ KiB}$ each in \code{.btree.gz}).
+
+\section{Hybrid Verification Architecture, Trust Boundary, and Audit Results}
+
+To maintain complete transparency, we explicitly delineate the exact trust boundary and proof closure of our hybrid certification:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Pure Lean~4 Proof Closure (\code{v4.36.0} + Mathlib).} The isolated specification file \code{Challenge.lean} imports only Mathlib measure theory and order theory, defines \code{CylRot}, \code{Congruent\allowbreak Packing}, \code{deltaCong}, \code{Bisector\allowbreak ShellNonpos}, and the exact $62$-monomial rational lists \code{coeffs\_h3\_4}, \dots, \code{coeffs\_h5\_4}, and states five conditional implications (with specification \code{sorry} placeholders confined exclusively to \code{Challenge.lean}):
+  \begin{center}
+    \code{theorem upper\_bound\_<tag> (hshell : Bisector\allowbreak ShellNonpos h (evalMonoList coeffs\_<tag>)) :}\\
+    \code{deltaCong h <= (U : ENNReal) / 1000000000}
+  \end{center}
+  \code{Solution.lean} proves all five implications with zero \code{sorry} in the proof closure, zero custom \code{axiom}, zero \code{native\_decide}, zero \code{Float}, and standard axioms only (\code{propext}, \code{Classical.choice}, \code{Quot.sound}); the external trusted C++ checkers supply the five compact-shell premises \code{hshell}. Verification spans \textbf{three independent Lean~4 kernel implementations} (\code{lean} via \code{lake --wfail build}, \code{nanoda\_bin}, and \code{con-ron --verified --jobs=2}) plus a fresh environment replay (\code{lake env leanchecker --fresh Solution}). In addition, \code{lake comparator} confirmed exact \code{Challenge.lean}~$\leftrightarrow$~\code{Solution.lean} signature/definition agreement; because Linux \code{bwrap} sandboxing is unavailable on macOS, \code{comparator} was invoked with \code{--inadvisably-\allowbreak no-sandbox} and Lean's default kernel (\code{external\_kernels: \{\}}, emitting its standard non-sandboxed warning), while independent kernel checking of \code{solution.ndjson} was performed directly by \code{nanoda\_bin} and \code{con-ron --verified}.
+  \item \textbf{Dual-Backend Certificate-Checking Contact-Shell Verifiers.} For each certificate, the contact-shell condition for $s < 1 + h^2$ on the exact rational polynomial \code{qrat\_<tag>.txt} (combining with Lean's \code{CongruentCylinders.\allowbreak Cert.farfield\_nonpos} on the boundary $s = 1 + h^2$ to discharge \code{Bisector\allowbreak ShellNonpos h (evalMonoList coeffs\_<tag>)}) is verified by two zero-dependency C++17 certificate-checking verifiers (trusted checker code; untrusted certificates) with independent interval arithmetic implementations, shared certificate semantics, and closely related exact arbitrary-precision header checks:
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{Verifier A (\code{verify\_shell\_ieee.cpp}):} IEEE-754 \code{FE\_UPWARD} directed-rounding interval arithmetic (\code{-frounding-math -fno-fast-math -ffp-contract=off}, compile-time \code{\_\_FAST\_MATH\_\_} guard, explicit \code{FE\_DFL\_ENV} reset) with runtime self-tests covering gradual underflow (subnormals), addition, multiplication, squaring, inexact negative scaling, and division, \code{FE\_INVALID}/\code{FE\_DIVBYZERO}/\code{FE\_OVERFLOW} exception checks spanning both \code{qrat} parsing and tree traversal, exact arbitrary-precision verification of $h > 0$ and $R_2 \ge 1 + h^2$, explicit little-endian binary decoding, finiteness and coefficient-magnitude bounds, and NaN-safe overlap checks, compiled and passed under Apple Clang~21 (\code{-O3}), GNU GCC~15 (\code{-O3}), and Clang ASan+UBSan.
+    \item \emph{Verifier B (\code{verify\_shell\_int128.cpp}):} Independent pure $128$-bit integer fixed-point arithmetic at scale $S = 2^{48}$ with exact $256$-bit unsigned multiplication (\code{umul128}), exact arbitrary-precision \code{BigUint} binary long-division rational parsing, explicit little-endian binary decoding, explicit overflow guards, and \textbf{zero} \code{float}, \code{double}, \code{<cmath>}, or \code{<cfenv>}, compiled and passed under Apple Clang~21, GNU GCC~15, and Clang ASan+UBSan (with zero UB diagnostics).
+  \end{itemize}
+  While using two independent interval arithmetic implementations across two distinct C++ compilers (LLVM/\allowbreak Clang and GNU~GCC) plus ASan+UBSan substantially mitigates floating-point, rounding-mode, overflow, and code-generation hazards, the shared leaf-enclosure algebra sits inside the contact-shell trust base and is audited by line-by-line review and corroborated by exact-$\Q$ Python replay below.
+  \item \textbf{Authoritative Lean--C++ Linkage, Pure-Python Auditor, and Adversarial Negative Controls.} Authoritative semantic agreement between \code{certs/qrat\_<tag>.txt} (complete three-field header and all $62$ terms) and Lean is established directly inside Lean by \code{lean\_repo/verify\_external\_kernels.\allowbreak sh}: it first compiles a standalone \code{Init}-only reference module \code{QratRef.lean} (with zero project or Mathlib imports, preventing local \code{OfNat}/syntax elaboration spoofing), and then compiles five \code{rfl} definitional-equality proofs for \code{coeffs\_<tag>} plus exact height/\,$R_2$ cross-multiplications against \code{Solution}, and five additional \code{rfl} proofs against the isolated \code{Challenge} module. As an independent standalone corroboration, a zero-dependency Python standard-library auditor (\code{verify\_exact\_q\_independent.\allowbreak py}, immune to \code{python3 -O}) checks canonical source conformance and pinned whole-file SHA-256 digests of \code{Challenge.lean} and \code{Defs.lean} (forbidding string literals, guillemets, \code{\_root\_} qualifiers, elaboration overrides such as \code{instance}/\code{OfNat}/\code{macro}/\code{syntax}/\code{local}, and any extra \code{namespace}/\code{end}/\code{section}/\code{scoped} tokens anywhere in the file), enforces strict duplicate-key and \code{NaN}/\code{Infinity}-rejecting JSON schema validation across the auditor and both Lean emitters (exact full-string reduced canonical rational strings for $h, r_a, a, R_2, p_0, c_q$; exact decimal-parsed $1/16$-dyadic \code{R0\_dyadic} satisfying $R_0^2 \ge R_2$; exact non-Boolean integers for $(L, D) = (2, 5)$, $\text{\code{TMAX\_num256}} = 107$, $\text{\code{total\_sos\_blocks}} = 31$, and all $62 \times 4$ basis exponents; exact Fourier/Far-Field block names; finite diagnostics; square matrix dimensions; mandatory \code{shell\_stats} with $\text{\code{stuck}} = 0$; and expected tag, height, and \code{.btree} header agreement during suite emission and auditing), replays all $155$ \code{CholeskyNat} blocks ($31 \times 5$) with zero nonzero polynomial residuals across all Fourier, DC, and Far-Field identities, unconditionally verifies the raw \code{.btree} SHA-256 digests against \code{certs/shell\_btree\_raw.sha256} on the exact same decompressed trees passed to the C++ verifiers (logging full $64$-hex digests), parses all $7{,}708{,}294$ leaves, and rechecks $600$ stratified sampled leaves per certificate ($3{,}000$ leaves total) in exact \code{fractions.Fraction} interval arithmetic (rechecking both \code{QFast} and \code{QTaylor} leaves via exact Taylor enclosure). Adversarial tamper harnesses confirm \textbf{112/112} rejected subprocess forgeries (\textbf{88/88} C++ shell forgeries including positive subnormal $10^{-308}$ regressions, plus \textbf{24/24} isolated single-defect Python auditor/emitter forgeries covering list concatenation, block-comment decoys, nested namespaces, inline \code{namespace}/\code{\_root\_} decoys, guillemet identifiers, string-comment decoys, active \code{OfNat} coefficient overrides, negative $r_a$, fractional $L$, non-square Gram rows, duplicate JSON keys in both auditor and emitter, Boolean $h$ and basis exponents, \code{NaN} diagnostics, mismatched \code{TMAX\_num256}, renamed Fourier blocks, invalid or non-dyadic \code{R0\_dyadic}, zeroed \code{total\_sos\_blocks}, unreduced or trailing-newline rationals, nonzero \code{shell\_stats.stuck} in the emitter, and swapped certificate slots in suite emission) and \textbf{12/12} Lean kernel-proved negative Boolean controls (\code{psdOK = false} via \code{decide +kernel}), totaling \textbf{124} negative controls.
+  \item \textbf{Separation of Discovery and Verification.} Offline certificate synthesis uses Clarabel interior-point iterates and an untrusted proof-tree generator (\code{bisector\_prover.cpp}); neither is trusted, and numerical solver trajectories may vary across BLAS/solver versions. All mathematical soundness and deterministic reproducibility reside exclusively in the archived exact rational certificates, canonical byte-identical Lean suite emission (\code{emit\_lean\_suite.py --out-dir}), and independent multi-kernel and dual-backend certificate replay (with SHA-256 input digests recorded across the C++, Python, tamper, and external-kernel receipts).
+\end{enumerate}
+
+On the Lean~4 side, in representative single-run workstation timings (Apple Silicon, $64\text{ GiB}$ RAM), a clean project build (\code{lake --wfail build CongruentCylinders Solution}, compiling all $17$ project modules over prebuilt Mathlib) completes $6{,}563$ jobs in $\approx 44\text{ s}$ ($\approx 3.2\text{ GiB}$ peak RSS), \code{lake env leanchecker --fresh Solution} replays in $\approx 353\text{--}398\text{ s}$ ($\approx 5.1\text{ GiB}$), and the shipped path-neutral script \code{lean\_repo/verify\_external\_kernels.\allowbreak sh} cleans all project build artifacts (\code{.olean}/\code{.ir}) and performs a fresh \code{lake --wfail build CongruentCylinders Solution} over prebuilt Mathlib, compiles the isolated \code{Init}-only \code{QratRef.lean} module, checks $5/5$ \code{Solution} \code{rfl} proofs (coefficients, height, $R_2$) and isolated \code{Challenge.lean} compilation plus $5/5$ \code{Challenge} \code{rfl} proofs against \code{QratRef}, runs $38$-target \code{leanexport} export with automated SHA-256 verification against \code{receipts/exports.\allowbreak sha256}, \code{lake comparator --inadvisably-\allowbreak no-sandbox}, \code{nanoda\_bin} ($55{,}996$ declarations, zero errors), \code{con-ron --verified --jobs=2} ($53{,}899$ declarations, with \code{Lean.Syntax} modeled in-process), and full pre/post project artifact invariance verification (archived in \code{receipts/artifacts\_pre.\allowbreak sha256} and \code{receipts/artifacts\_post.\allowbreak sha256}: $51/51$ \code{.olean}, \code{.olean.private}, and \code{.olean.server} digests unchanged, including $17/17$ \code{.olean} digests) in $\approx 321\text{ s}$ ($\approx 5.4\text{ GiB}$ peak RSS; full logs archived in \code{lean\_repo/lean\_verification\_receipt.log} and \code{receipts/}). Table~\ref{tab:verify} records the contact-shell verification metrics across all five certificates ($7{,}708{,}294$ leaves in total).
+
+\begin{table}[htbp]
+\centering
+\caption{Contact-shell verification receipt summary across all five certified finite-cylinder aspect ratios ($h \in \{3/4, 9/10, 1, 11/10, 5/4\}$). All three independent Lean~4 kernel implementations plus \code{leanchecker --fresh}, all six C++ verifier builds (IEEE \code{FE\_UPWARD} and pure \code{\_\_int128} zero-float across Apple Clang~21, GNU GCC~15, and Clang ASan+UBSan), the pure-Python exact-$\Q$ auditor, and all $124$ negative controls ($112/112$ rejected subprocess forgeries returning expected nonzero exit codes inside a passing harness, plus $12/12$ Lean kernel-proved negative Boolean controls) passed. Timings match the shipped Apple Clang~21 (\code{-O3}) receipts.}
+\label{tab:verify}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Instance & $R_0$ & \code{Far} & \code{Near} & \code{QFast+QTaylor} & \code{OvMid+OvSh} & \code{.btree.gz} & IEEE / \code{int128} (Clang) \\
+\midrule
+$h = 3/4$   & $5/4$   & $1{,}594$ & $186$     & $691{,}452$   & $474{,}723$ & $1{,}043\text{ KiB}$ & $6.51\text{ s}$ / $45.42\text{ s}$ \\
+$h = 9/10$  & $11/8$  & $1{,}496$ & $312$     & $603{,}303$   & $366{,}854$ & $838\text{ KiB}$     & $7.13\text{ s}$ / $38.19\text{ s}$ \\
+$h = 1$     & $23/16$ & $1{,}621$ & $6{,}635$ & $1{,}012{,}349$ & $433{,}591$ & $1{,}111\text{ KiB}$ & $11.60\text{ s}$ / $65.25\text{ s}$ \\
+$h = 11/10$ & $3/2$   & $1{,}743$ & $4{,}905$ & $1{,}356{,}661$ & $688{,}160$ & $1{,}478\text{ KiB}$ & $14.17\text{ s}$ / $73.65\text{ s}$ \\
+$h = 5/4$   & $13/8$  & $2{,}438$ & $10{,}254$ & $1{,}335{,}323$ & $714{,}694$ & $1{,}540\text{ KiB}$ & $14.22\text{ s}$ / $71.70\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Outlook}
+
+At harmonic truncation $L = 2$ and radial degree $D = 5$, our certified bounds achieve their sharpest gap closure near the nearly-equant cylinders $h = 9/10$ ($60.20\%$, $\delta_{\mathrm{cong}}(C_{9/10}) \le 0.943955507$) and $h = 1$ ($57.87\%$, $\delta_{\mathrm{cong}}(C_1) \le 0.946125014$), tapering smoothly to $42.71\%$ at $h = 3/4$ and $30.38\%$ at $h = 5/4$. In our offline SDP experiments outside $[3/4, 5/4]$ (e.g.\ thin disks $h = 1/2$ or longer rods $h \ge 3/2$), the $L = 2$ harmonic basis did not yield bounds below~$1$, echoing the truncation crossover observed for smooth spherocylinders~\cite{Houlberg2026b}. Two natural extensions immediately follow: (i)~raising the harmonic truncation to $L = 3, 4$ (incorporating $P_6, P_8$ harmonics) to extend nontrivial bounds across $h \in [1/2, 3]$ and push the unit-cylinder bound closer to $\pi/\sqrt{12} \approx 0.906900$; and (ii)~formalizing a verified fixed-point checker for the compact \code{.btree} format directly inside a proof assistant (or verified compiler such as CakeML/CompCert) to eliminate the remaining C++ verifier boundary entirely.
+
+\section*{Artifact Availability, Reproducibility, and Acknowledgments}
+All Lean~4 proof sources, exact rational certificates, compressed contact-shell proof trees, both C++17 verifiers, the zero-dependency Python exact-rational auditor, tamper rejection suites, and multi-kernel / multi-compiler verification receipts (excluding the $\sim 520\text{ MiB}$ uncompressed \code{challenge.ndjson} and \code{solution.ndjson} exports, whose SHA-256 digests are archived in \code{receipts/exports.\allowbreak sha256} and which regenerate deterministically via \code{bash lean\_repo/verify\_external\_kernels.\allowbreak sh} using the $38$-name target list in \code{lean\_repo/leanexport\_targets.\allowbreak txt} and the Lean~\code{v4.36.0} toolchain binaries) are released under the \textbf{MIT License} with SHA-256 integrity manifests. Deterministic PDF builds reproduce bit-identically with \code{SOURCE\_DATE\_EPOCH=1798070400} under Tectonic~\code{0.17.0}. This work was directed and reviewed by Anders Houlberg with assistance from the Ainders Math Lab AI research workflow for automated theorem-proving, symbolic computation, and blind cross-family verification audits.
+
+{\raggedright\begin{thebibliography}{99}
+
+\bibitem{BezdekKuperberg1990}
+A.~Bezdek and W.~Kuperberg,
+\emph{Maximum density space packing with congruent circular cylinders of infinite length},
+Mathematika \textbf{37} (1990), no.~1, 74--80.
+
+\bibitem{Blichfeldt1929}
+H.~F.~Blichfeldt,
+\emph{The minimum value of quadratic forms, and the closest packing of spheres},
+Math.\ Ann.\ \textbf{101} (1929), 605--608.
+
+\bibitem{CohnElkies2003}
+H.~Cohn and N.~Elkies,
+\emph{New upper bounds on sphere packings~I},
+Ann.\ of Math.\ (2) \textbf{157} (2003), no.~2, 689--714.
+
+\bibitem{dOFV2019}
+F.~M.~de~Oliveira Filho and F.~Vallentin,
+\emph{Computing upper bounds for the packing density of congruent copies of a convex body},
+in \emph{New Trends in Intuitive Geometry}, Bolyai Soc.\ Math.\ Stud.\ \textbf{27}, Springer, 2018, pp.~155--188, arXiv:1308.4893.
+
+\bibitem{FejesTothKuperberg1993}
+G.~Fejes~T\'oth and W.~Kuperberg,
+\emph{Blichfeldt's density bound revisited},
+Math.\ Ann.\ \textbf{295} (1993), 721--727.
+
+\bibitem{FejesTothFodorVigh2015}
+G.~Fejes~T\'oth, F.~Fodor, and V.~V\'igh,
+\emph{The packing density of the $n$-dimensional cross-polytope},
+Discrete Comput.\ Geom.\ \textbf{54} (2015), 182--194, arXiv:1503.04571.
+
+\bibitem{Hales2005}
+T.~C.~Hales,
+\emph{A proof of the Kepler conjecture},
+Ann.\ of Math.\ (2) \textbf{162} (2005), no.~3, 1065--1185.
+
+\bibitem{Hales2017}
+T.~C.~Hales et al.,
+\emph{A formal proof of the Kepler conjecture},
+Forum Math.\ Pi \textbf{5} (2017), e2, 29~pp.
+
+\bibitem{Houlberg2026a}
+A.~Houlberg,
+\emph{Certified Spectral Upper Bounds for Three-Dimensional Spherocylinder (Capsule) Translative Packings, Formally Verified in Lean~4},
+preprint, aiXiv:2612.08539, DOI: \href{https://doi.org/10.5281/zenodo.25542732}{10.5281/zenodo.25542732}, \url{https://aixiv.online/user/Ainders}, December 2026.
+
+\bibitem{Houlberg2026b}
+A.~Houlberg,
+\emph{Certified $\RP$ Harmonic--SDP Upper Bounds for Freely Rotating (Congruent) Three-Dimensional Spherocylinder Packings, Formally Verified in Lean~4},
+preprint, aiXiv:2612.09660, DOI: \href{https://doi.org/10.5281/zenodo.25574263}{10.5281/zenodo.25574263}, \url{https://aixiv.online/user/Ainders}, December 2026.
+
+\bibitem{Kusner2014}
+W.~Kusner,
+\emph{Upper bounds on packing density for circular cylinders with high aspect ratio},
+Discrete Comput.\ Geom.\ \textbf{51} (2014), no.~4, 964--978, arXiv:1309.6996.
+
+\bibitem{TorquatoJiao2009}
+S.~Torquato and Y.~Jiao,
+\emph{Dense packings of the Platonic and Archimedean solids},
+Nature \textbf{460} (2009), 876--879.
+
+\end{thebibliography}}
+
+\end{document}

@@ -1,0 +1,25 @@
+=== INDEPENDENT ZERO-DEPENDENCY PURE-PYTHON EXACT-Q AUDITOR ===
+  btree_mode: compressed-certs
+  Challenge.lean sha256: 67aa79e141bb3d00821d40c159b696831295b035387183a38264aec4e60266c1
+  Defs.lean      sha256: 205e92d53224b9d96d50ea6b670fde2f38e5627d7a8ae88071565f07a0b17a18
+  [h3_4] cert_sha256=7ff096b837e77679d1b786294307268d96f6d125b1dc6caa4793aea86f3640cb qrat_sha256=39f26e5fca7111ca539793322ce97e14a7069cd786682bab1cd5c3be678b6e24 btree_src_sha256=9d025731379e4fee44128f744c260d67cb0c5c5fb8279ebcd6a0fb2d04e3cfad
+    canonical Challenge.lean==Defs.lean==qrat (62/62 terms, U=960232252/10^9) OK
+  [PASS] h=3/4 (h3_4): U=960232252/10^9 | 31/31 CholeskyNat OK (min_dd=1.0000) | Fourier+DC+FarField zero nonzero residuals | btree 1167955 leaves parsed | 600/600 sampled leaves rechecked in exact Fraction
+    raw_btree_sha256=b13669e7c260f85e2d21d63111b0f1e17f0735234e46456a634116f8d899ca9f expected_raw_btree_sha256=b13669e7c260f85e2d21d63111b0f1e17f0735234e46456a634116f8d899ca9f
+  [h9_10] cert_sha256=5fd4ef4fff971cdc316f61e5b62bf3b11a4b5291bbf37b5ec92a6e14fc05675d qrat_sha256=b69d5af6fa5e12ac3ad04182c74a8efbd0cafe3628b5770679cfcd266a0e5abb btree_src_sha256=dc38a0c765bcdbcb2dc5eede1995699c77579c2efadeac03737aca9d31e5085a
+    canonical Challenge.lean==Defs.lean==qrat (62/62 terms, U=943955507/10^9) OK
+  [PASS] h=9/10 (h9_10): U=943955507/10^9 | 31/31 CholeskyNat OK (min_dd=1.0000) | Fourier+DC+FarField zero nonzero residuals | btree 971965 leaves parsed | 600/600 sampled leaves rechecked in exact Fraction
+    raw_btree_sha256=c7dc96d6239c4801b3558ec33679dbce53db4ef3aeac42b98e2846ea9d580be4 expected_raw_btree_sha256=c7dc96d6239c4801b3558ec33679dbce53db4ef3aeac42b98e2846ea9d580be4
+  [h1] cert_sha256=3dc08f11f95eb350e9a39b92e855371e41201f36e784547b2c3e53d78bb635c2 qrat_sha256=e35d517479ae3266244eab19f59089577ab1c3f3a9eaa024a43b5166dc2e52c9 btree_src_sha256=870ebdf1b1e9f1f7f8ee90b258a278a82314fbbfe638481751f26a8da84d7022
+    canonical Challenge.lean==Defs.lean==qrat (62/62 terms, U=946125014/10^9) OK
+  [PASS] h=1 (h1): U=946125014/10^9 | 31/31 CholeskyNat OK (min_dd=1.0000) | Fourier+DC+FarField zero nonzero residuals | btree 1454196 leaves parsed | 600/600 sampled leaves rechecked in exact Fraction
+    raw_btree_sha256=a0373bca8fe324ffd89388336b6cdfe6121b8e014a50c1bc2935ab73a749102e expected_raw_btree_sha256=a0373bca8fe324ffd89388336b6cdfe6121b8e014a50c1bc2935ab73a749102e
+  [h11_10] cert_sha256=80fc107c58584116b597abe1f28abbfd282c976faa110e7f88c93d24668fcda7 qrat_sha256=e653e474d1a3726099e8b1799a96143225e4ccc0322855e73ffc9f32d51fcb09 btree_src_sha256=9ddb7c0826fbf78b76a2c2af5f483cb2ae5fda499de924af9c13b55f7a338d7d
+    canonical Challenge.lean==Defs.lean==qrat (62/62 terms, U=953202547/10^9) OK
+  [PASS] h=11/10 (h11_10): U=953202547/10^9 | 31/31 CholeskyNat OK (min_dd=1.0000) | Fourier+DC+FarField zero nonzero residuals | btree 2051469 leaves parsed | 600/600 sampled leaves rechecked in exact Fraction
+    raw_btree_sha256=83de6ca9e39d73488e7bb2a42be4a874c2be58a1a75d18db5fcbf96a36df43b4 expected_raw_btree_sha256=83de6ca9e39d73488e7bb2a42be4a874c2be58a1a75d18db5fcbf96a36df43b4
+  [h5_4] cert_sha256=dd6a4907bd7087ded3863d696eb02d30b79057d460ac1cce7d5a32009b940d9f qrat_sha256=9c3cbe9dce0d83583d7b66c8209aca55d6553ac6ee7e6fb50d2c4963dbeb22ea btree_src_sha256=07a9c4c76a4d40afa77fd7e22a8bfd948ffeb9337e9c0a05dd51afac63a4dfc3
+    canonical Challenge.lean==Defs.lean==qrat (62/62 terms, U=971719681/10^9) OK
+  [PASS] h=5/4 (h5_4): U=971719681/10^9 | 31/31 CholeskyNat OK (min_dd=1.0000) | Fourier+DC+FarField zero nonzero residuals | btree 2062709 leaves parsed | 600/600 sampled leaves rechecked in exact Fraction
+    raw_btree_sha256=e545368edea7c06b1b8559a981b25dc37f0b3cefea4731ce3f962cf3458c9cfc expected_raw_btree_sha256=e545368edea7c06b1b8559a981b25dc37f0b3cefea4731ce3f962cf3458c9cfc
+INDEPENDENT_EXACT_Q_AUDIT=PASS (5/5 certificates verified; canonical Lean<->qrat & pinned Challenge/Defs SHA-256 100% matched)

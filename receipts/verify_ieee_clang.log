@@ -1,0 +1,16 @@
+=== VERIFIER A (IEEE-754 FE_UPWARD): Apple Clang 21 ===
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.4.0
+compile_cmd: clang++ -O3 -std=c++17 -frounding-math -fno-fast-math -ffp-contract=off verifiers/verify_shell_ieee.cpp -o verify_ieee_clang
+source_sha256: 86fa91081797c4fc12806408ed69cef8abf5bac68d977c23a4d89a0dfaa2904d  verifiers/verify_shell_ieee.cpp
+historical_binary_sha256: 3423513f8678a183ab9f5cd2a5c92162e31fe0273048b980a0ec709d68c1e03b  verify_ieee_clang
+input_h3_4: qrat=39f26e5fca7111ca539793322ce97e14a7069cd786682bab1cd5c3be678b6e24 btree=b13669e7c260f85e2d21d63111b0f1e17f0735234e46456a634116f8d899ca9f
+input_h9_10: qrat=b69d5af6fa5e12ac3ad04182c74a8efbd0cafe3628b5770679cfcd266a0e5abb btree=c7dc96d6239c4801b3558ec33679dbce53db4ef3aeac42b98e2846ea9d580be4
+input_h1: qrat=e35d517479ae3266244eab19f59089577ab1c3f3a9eaa024a43b5166dc2e52c9 btree=a0373bca8fe324ffd89388336b6cdfe6121b8e014a50c1bc2935ab73a749102e
+input_h11_10: qrat=e653e474d1a3726099e8b1799a96143225e4ccc0322855e73ffc9f32d51fcb09 btree=83de6ca9e39d73488e7bb2a42be4a874c2be58a1a75d18db5fcbf96a36df43b4
+input_h5_4: qrat=9c3cbe9dce0d83583d7b66c8209aca55d6553ac6ee7e6fb50d2c4963dbeb22ea btree=e545368edea7c06b1b8559a981b25dc37f0b3cefea4731ce3f962cf3458c9cfc
+VERIFIED_IEEE_FE_UPWARD: h=3/4 R2=25/16 R0=1.25 TMAX=107/256 | leaves=1167955 splits=1167954 (Far=1594 Near=186 QFast=118869 QTaylor=572583 OvMid=124865 OvSh=349858) | time=6.50902s
+VERIFIED_IEEE_FE_UPWARD: h=9/10 R2=181/100 R0=1.375 TMAX=107/256 | leaves=971965 splits=971964 (Far=1496 Near=312 QFast=33854 QTaylor=569449 OvMid=82207 OvSh=284647) | time=7.12951s
+VERIFIED_IEEE_FE_UPWARD: h=1 R2=2 R0=1.4375 TMAX=107/256 | leaves=1454196 splits=1454195 (Far=1621 Near=6635 QFast=80554 QTaylor=931795 OvMid=73278 OvSh=360313) | time=11.5983s
+VERIFIED_IEEE_FE_UPWARD: h=11/10 R2=221/100 R0=1.5 TMAX=107/256 | leaves=2051469 splits=2051468 (Far=1743 Near=4905 QFast=252486 QTaylor=1104175 OvMid=85012 OvSh=603148) | time=14.1725s
+VERIFIED_IEEE_FE_UPWARD: h=5/4 R2=41/16 R0=1.625 TMAX=107/256 | leaves=2062709 splits=2062708 (Far=2438 Near=10254 QFast=242466 QTaylor=1092857 OvMid=77658 OvSh=637036) | time=14.2172s
