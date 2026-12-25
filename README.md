@@ -67,3 +67,7 @@ SOURCE_DATE_EPOCH=1798070400 tectonic congruent_cylinders_3d_packing.tex
 ```bash
 python3 verifiers/emit_lean_suite.py --out-dir /tmp/lean_regen_check
 ```
+
+## AI-Assisted Research & Verification Disclosure
+
+This work was conducted by **Anders Houlberg** (Research Lead, Ainders Math Lab, Copenhagen, Denmark) using Ainders Math Lab's AI-assisted mathematical research and formal-verification workflow, covering literature analysis, search-heuristic engineering, formalization, code synthesis, and independent multi-model adversarial review. Every mathematical claim and certificate in this repository is independently machine-checked by formal proof kernels and/or deterministic external verifiers, and the human author takes full responsibility for the release.
